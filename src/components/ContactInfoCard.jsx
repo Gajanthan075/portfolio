@@ -1,12 +1,10 @@
-import React from "react";
-
 const ContactInfoCard = ({ icon, text }) => {
   return (
     <div className="flex items-center gap-5 bg-orange-50 rounded border border-orange-100 px-4 py-3 mb-5">
-      <div className="w-10 h-10 text-xl text-white flex items-center justify-center bg-[#F6A64F] rounded-lg ">
+      <div className="w-10 h-10 text-xl text-white flex items-center justify-center bg-[#F6A64F] rounded-lg">
         {icon}
       </div>
-      <p className="text-[#b56141] text-sm md:text-sm">{text}</p>
+      <p className="text-[#b56141] text-sm md:text-sm break-all">{text}</p>
     </div>
   );
 };

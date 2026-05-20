@@ -1,7 +1,9 @@
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
-import TechnicalProefficiency from "./sections/TechnicalProefficiency";
+import TechnicalProficiency from "./sections/TechnicalProficiency";
 import AboutMe from "./sections/AboutMe";
+import Experience from "./sections/Experience";
+import ResearchProjects from "./sections/ResearchProjects";
 import MyProjects from "./sections/MyProjects";
 import ContactMe from "./sections/ContactMe";
 import Footer from "./sections/Footer";
@@ -11,8 +13,10 @@ const App = () => {
     <div>
       <Navbar />
       <Hero />
-      <TechnicalProefficiency />
+      <TechnicalProficiency />
       <AboutMe />
+      <Experience />
+      <ResearchProjects />
       <MyProjects />
       <ContactMe />
       <Footer />

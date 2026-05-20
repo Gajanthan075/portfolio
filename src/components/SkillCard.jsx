@@ -1,28 +1,25 @@
-const SklllCard = ({ icon, skillName, description, progress }) => {
+const SkillCard = ({ category, icon: CategoryIcon, skills }) => {
   return (
-    <div className="bg-white rounded-2xl border border-[#fce8d4] p-4">
-      <div className="flex gap-3">
-        <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-b from-[#fdeddd] to-[#ffffff] rounded-[7px]">
-          {icon}
+    <div className="bg-white rounded-2xl border border-[#fce8d4] p-5 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+      <div className="flex items-center gap-3 mb-4">
+        <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-b from-[#fdeddd] to-[#ffffff] rounded-[10px]">
+          <CategoryIcon className="w-5 h-5 text-[#F6A64F]" />
         </div>
-        <div className="flex-1">
-          <div className="flex items-center justify-between">
-            <p className="text-[13px] text-black font-medium">{skillName}</p>
-            <p className="text-xs text-[#b56141]">{progress}</p>
-          </div>
-          <div className="w-full bg-[#fffcfb] rounded-md h-[5px] relative mt-2">
-            <div
-              className="bg-[#F6A64F] h-[5px] rounded-md"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-        </div>
+        <h3 className="text-base font-semibold text-gray-800">{category}</h3>
       </div>
-      <p className="text-xs text-gray-600 text-justify leading-5 mt-2">
-        {description}
-      </p>
+      <div className="flex flex-wrap gap-2">
+        {skills.map((skill, index) => (
+          <span
+            key={index}
+            className="inline-flex items-center gap-1.5 text-xs text-[#b56141] bg-orange-50 border border-orange-100 px-3 py-1.5 rounded-full hover:bg-orange-100 transition-colors duration-200"
+          >
+            <skill.icon className="w-3.5 h-3.5" />
+            {skill.name}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };
 
-export default SklllCard;
+export default SkillCard;

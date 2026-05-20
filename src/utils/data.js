@@ -2,278 +2,251 @@ import {
   FaReact,
   FaHtml5,
   FaCss3,
-  FaNodeJs,
+  FaCode,
   FaFacebook,
   FaInstagram,
   FaLinkedin,
+  FaPython,
+  FaJava,
+  FaDocker,
+  FaGitAlt,
+  FaGithub,
 } from "react-icons/fa";
-
-import { BiLogoJavascript } from "react-icons/bi";
-
-import { SiExpress, SiMongodb, SiMysql, SiWebpack } from "react-icons/si";
-
 import {
-  VscVscode,
-  VscCommentUnresolved,
-  VscTerminalPowershell,
-} from "react-icons/vsc";
-
-import { FaGitAlt, FaXTwitter, FaDribbble } from "react-icons/fa6";
-
-import { MdGroups3 } from "react-icons/md";
-
-import PROJECT_IMG_1 from "../assets/images/project1.png";
-import PROJECT_IMG_2 from "../assets/images/project2.png";
-import PROJECT_IMG_3 from "../assets/images/project3.png";
-import PROJECT_IMG_4 from "../assets/images/project4.png";
-import PROJECT_IMG_5 from "../assets/images/project5.png";
-import PROJECT_IMG_6 from "../assets/images/project6.png";
+  SiTypescript,
+  SiTailwindcss,
+  SiSpringboot,
+  SiFlask,
+  SiMongodb,
+  SiMysql,
+  SiFirebase,
+  SiJupyter,
+  SiPostman,
+  SiFigma,
+  SiCplusplus,
+  SiAngular,
+  SiTensorflow,
+} from "react-icons/si";
+import { BiLogoJavascript } from "react-icons/bi";
+import { VscVscode } from "react-icons/vsc";
+import { MdDataExploration, MdOutlineApi } from "react-icons/md";
 
 export const MENU_LINKS = [
-  { id: "01", label: "Home", offset: 100, to: "hero" },
+  { id: "01", label: "Home", offset: -80, to: "hero" },
   { id: "02", label: "Skills", offset: -80, to: "skills" },
-  { id: "03", label: "Projects", offset: -80, to: "projects" },
-  { id: "04", label: "About me ", offset: -80, to: "aboutme" },
-  { id: "05", label: "Contact", offset: -80, to: "contact" },
+  { id: "03", label: "About", offset: -80, to: "about" },
+  { id: "04", label: "Experience", offset: -80, to: "experience" },
+  { id: "05", label: "Research", offset: -80, to: "research" },
+  { id: "06", label: "Projects", offset: -80, to: "projects" },
+  { id: "07", label: "Contact", offset: -80, to: "contact" },
 ];
 
-export const STATS = [
-  { id: "01", count: "0", label: "years of \nExperience" },
-  { id: "02", count: "0", label: "Certifications \nEarned" },
-  { id: "03", count: "4", label: "Projects \nCompleted" },
-];
+export const HERO = {
+  greeting: "👋 Hi, I'm",
+  name: "Subramaniyam Gajanthan",
+  title: "Full-Stack Developer & Machine Learning Enthusiast",
+  tagline:
+    "I am a motivated ICT (Honours) undergraduate with strong skills in full-stack web development and machine learning. I have hands-on experience building scalable applications using modern frameworks and developing end-to-end machine learning pipelines for real-world remote sensing problems. Passionate about building efficient, data-driven systems.",
+};
 
-export const SKILL_TABS = [
-  { id: "01", label: "All", value: "all" },
-  { id: "02", label: "Frontend", value: "frontend" },
-  { id: "03", label: "Backend", value: "backend" },
-  { id: "04", label: "Tools", value: "tools" },
-  { id: "05", label: "Skills", value: "soft-skills" },
-];
-
-export const SKILLS = [
+export const SKILL_CATEGORIES = [
   {
     id: "01",
-    icon: FaHtml5,
-    skill: "HTML",
-    progress: 95,
-    type: "frontend",
-    description:
-      "Proficient in writing semantic HTML to structure web content effectively and ensure accessibility.",
+    category: "Programming Languages",
+    icon: FaPython,
+    skills: [
+      { name: "Python", icon: FaPython },
+      { name: "Java", icon: FaJava },
+      { name: "JavaScript", icon: BiLogoJavascript },
+      { name: "SQL", icon: SiMysql },
+      { name: "C++", icon: SiCplusplus },
+      { name: "MATLAB", icon: FaCode },
+    ],
   },
   {
     id: "02",
-    icon: FaCss3,
-    skill: "CSS",
-    progress: 85,
-    type: "frontend",
-    description:
-      "Skilled in styling web pages using CSS, including modern techniques like Flexbox and Grid for responsive layouts.",
+    category: "Frontend Development",
+    icon: FaReact,
+    skills: [
+      { name: "React.js", icon: FaReact },
+      { name: "Angular", icon: SiAngular },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "HTML", icon: FaHtml5 },
+      { name: "CSS", icon: FaCss3 },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
   },
   {
     id: "03",
-    icon: BiLogoJavascript,
-    skill: "JavaScript",
-    progress: 75,
-    type: "frontend",
-    description:
-      "Experienced in writing clean and efficient JavaScript code to add interactivity and dynamic behavior to websites.",
+    category: "Backend Development",
+    icon: SiSpringboot,
+    skills: [
+      { name: "Spring Boot (REST APIs, MVC)", icon: SiSpringboot },
+      { name: "Flask", icon: SiFlask },
+    ],
   },
   {
     id: "04",
-    icon: FaReact,
-    skill: "React",
-    progress: 75,
-    type: "frontend",
-    description:
-      "Proficient in building reusable UI components and managing application state with React, a popular JavaScript library.",
+    category: "Databases",
+    icon: SiMongodb,
+    skills: [
+      { name: "MySQL", icon: SiMysql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Firebase Firestore", icon: SiFirebase },
+    ],
   },
   {
     id: "05",
-    icon: FaNodeJs,
-    skill: "Node.js",
-    progress: 50,
-    type: "backend",
-    description:
-      "Knowledgeable in server-side JavaScript with Node.js, capable of building APIs and handling backend logic.",
+    category: "Tools & Platforms",
+    icon: FaDocker,
+    skills: [
+      { name: "Git", icon: FaGitAlt },
+      { name: "GitHub", icon: FaGithub },
+      { name: "Jupyter Notebook", icon: SiJupyter },
+      { name: "Google Colab", icon: SiJupyter },
+      { name: "Docker", icon: FaDocker },
+      { name: "Postman", icon: SiPostman },
+      { name: "Figma", icon: SiFigma },
+      { name: "cPanel", icon: VscVscode },
+    ],
   },
   {
     id: "06",
-    icon: SiExpress,
-    skill: "Express.js",
-    progress: 50,
-    type: "backend",
-    description:
-      "Familiar with Express.js, a web application framework for Node.js, to create robust and scalable web applications.",
-  },
-  {
-    id: "07",
-    icon: SiMongodb,
-    skill: "MongoDB",
-    progress: 75,
-    type: "database",
-    description:
-      "Understanding of NoSQL databases, particularly MongoDB, for storing and retrieving data in a flexible format.",
-  },
-  {
-    id: "08",
-    icon: SiMysql,
-    skill: "MySQL",
-    progress: 80,
-    type: "database",
-    description:
-      "Proficient in working with relational databases like MySQL, using SQL to manage and query data effectively.",
-  },
-  {
-    id: "09",
-    icon: FaGitAlt,
-    skill: "Git",
-    progress: 60,
-    type: "soft-skills",
-    description:
-      "Skilled in using Git for version control, collaborating with others, and managing code changes efficiently.",
-  },
-  {
-    id: "10",
-    icon: SiWebpack,
-    skill: "Webpack",
-    progress: 80,
-    type: "tools",
-    description:
-      "Knowledgeable in using Webpack to bundle and optimize assets for web applications, improving performance.",
+    category: "Core Concepts",
+    icon: SiTensorflow,
+    skills: [
+      { name: "Machine Learning", icon: SiTensorflow },
+      { name: "Deep Learning", icon: SiTensorflow },
+      { name: "Data Mining", icon: MdDataExploration },
+      { name: "RESTful APIs", icon: MdOutlineApi },
+      { name: "Agile Development", icon: FaGitAlt },
+    ],
   },
 ];
+
+export const EXPERIENCE = [
+  {
+    id: "01",
+    role: "Software Engineer Intern",
+    company: "Sensze Technologies Pvt. Ltd.",
+    location: "Remote",
+    period: "May 2025 – October 2025",
+    highlights: [
+      "Developed responsive interfaces using Angular (TypeScript) for an e-commerce platform, implementing login/registration forms, pagination, and modal components with seamless REST API integration.",
+      "Designed and built React-based landing pages and contributed to the company's official website, improving UI/UX and overall performance.",
+      "Designed normalized MySQL database schemas for user and application data.",
+      "Managed feature branches in Git, resolved merge conflicts, and participated in peer code reviews.",
+      "Worked in an Agile team environment, contributing to sprint planning and iterative delivery cycles.",
+    ],
+  },
+];
+
+export const RESEARCH_PROJECT = {
+  id: "01",
+  title: "Carbon Sequestration Estimation in Paddy Fields Using SAR Data",
+  type: "Final Year Research Project",
+  period: "July 2021 – March 2026",
+  description:
+    "Designed and implemented an end-to-end ML pipeline to estimate soil organic carbon (SOC) in Sri Lankan paddy fields using Synthetic Aperture Radar (SAR) satellite data.",
+  achievements: [
+    "Built a CNN model for land use/land cover classification of paddy field regions from SAR imagery.",
+    "Developed a Gradient Boosting Regressor to predict SOC values from extracted SAR features, achieving quantitative estimation of carbon sequestration.",
+    "Performed data preprocessing, feature extraction, and model evaluation on remote sensing datasets suited for cloud-penetrating, all-weather tropical monitoring.",
+  ],
+  tools: ["Python", "TensorFlow/Keras", "scikit-learn", "MATLAB", "Google Colab", "Jupyter Notebook", "Google Earth Engine"],
+  publicationLink: "University of Vavuniya Digital Repository",
+};
 
 export const PROJECTS = [
   {
     id: 1,
-    title:
-      "Portfolio Website Using React JS and Tailwind CSS | Portfolio Website in React.Js",
-    image: PROJECT_IMG_1,
-    tags: ["React", "Tailwind CSS"],
+    title: "Financio: Personal Finance Tracker",
+    description:
+      "Built a full-stack financial dashboard enabling users to track expenses, manage income, and monitor financial goals with data-driven visual insights. Implemented an ETL flow for transaction data ingestion and visualization with time-series charts.",
+    features: [
+      "JWT/session-based authentication",
+      "Multi-account management",
+      "Subscription reminders",
+      "Dark mode support",
+    ],
+    tags: ["React", "Tailwind CSS", "Flask", "MongoDB"],
+    github: "https://github.com/Gajanthan075/Finance_Tracker",
   },
   {
     id: 2,
-    title:
-      "Portfolio Website Using React JS and Tailwind CSS | Portfolio Website in React.Js",
-    image: PROJECT_IMG_2,
-    tags: ["React", "Tailwind CSS"],
+    title: "UniMarket: Campus E-Commerce Platform",
+    description:
+      "Developed a full-stack platform enabling university students to buy, sell, and exchange items within their campus community. Implemented secure authentication, product listings, and search/filter functionality.",
+    tags: ["Java", "Spring Boot", "MySQL", "React", "Tailwind CSS"],
+    github: "https://github.com/Gajanthan075/Unimarket-Place",
   },
   {
     id: 3,
-    title:
-      "Portfolio Website Using React JS and Tailwind CSS | Portfolio Website in React.Js",
-    image: PROJECT_IMG_3,
-    tags: ["React", "Tailwind CSS"],
+    title: "Employee Shift Tracker",
+    description:
+      "Built a full-stack shift management application enabling users to track working hours, manage shifts (start, pause, resume, end), and record geolocation during check-in/check-out.",
+    features: [
+      "JWT-based authentication",
+      "Interactive dashboards",
+      "Real-time shift monitoring",
+    ],
+    tags: ["React.js", "Node.js", "Express", "MongoDB", "JWT"],
+    github: "https://github.com/Gajanthan075/Employee-Shift-Management",
   },
   {
     id: 4,
-    title:
-      "Portfolio Website Using React JS and Tailwind CSS | Portfolio Website in React.Js",
-    image: PROJECT_IMG_4,
-    tags: ["React", "Tailwind CSS"],
+    title: "Movie Explorer App",
+    description:
+      "Developed a React-based movie exploration app enabling users to search, view, and discover trending movies in real time using the TMDb API.",
+    features: [
+      "User authentication (Firebase)",
+      "Favorites management",
+      "Infinite scrolling",
+      "Light/dark mode",
+    ],
+    tags: ["React", "Redux Toolkit", "Material UI", "Axios", "Firebase"],
+    github: "https://github.com/Gajanthan075/MovieExplorer",
   },
   {
     id: 5,
-    title:
-      "Full Stack Polling App using MERN Stack | MongoDB, Express, React, Node.js | MERN Project",
-    image: PROJECT_IMG_5,
-    tags: ["React", "Node.js", "Express.js", "MongoDB"],
-  },
-  {
-    id: 6,
-    title: "Responsive Website Using React JS & Tailwind CSS",
-    image: PROJECT_IMG_6,
-    tags: ["React", "Tailwind CSS"],
+    title: "Budget Buddy: Budget Tracker",
+    description:
+      "Developed a fully responsive budgeting web application enabling users to track daily expenses and monitor financial balance in real time.",
+    tags: ["React", "Vite", "React Router DOM", "CSS"],
+    github: "https://github.com/Gajanthan075/Budget_App",
   },
 ];
 
 export const ABOUT_ME = {
   content:
-    "I'm a passionate and creative web developer with 10+ years of experience building modern and user-friendly websites and applications. I specialize in front-end development using React, HTML, CSS, and JavaScript, and I also have experience with back-end technologies like Node.js and Express.js. I'm always eager to learn new technologies and improve my skills to deliver high-quality work.",
+    "I am a motivated ICT (Honours) undergraduate with strong skills in full-stack web development and machine learning. I have hands-on experience building scalable applications using modern frameworks and developing end-to-end machine learning pipelines for real-world remote sensing problems. Passionate about building efficient, data-driven systems.",
 
   socialLinks: [
     {
       id: 1,
-      icon: FaFacebook,
-      link: "https://www.facebook.com/yourprofile", 
+      name: "LinkedIn",
+      icon: FaLinkedin,
+      link: "https://www.linkedin.com/in/yourprofile",
     },
     {
       id: 2,
-      icon: FaInstagram,
-      link: "https://www.instagram.com/yourprofile", 
+      name: "GitHub",
+      icon: FaGithub,
+      link: "https://github.com/yourprofile",
     },
     {
       id: 3,
-      icon: FaLinkedin,
-      link: "https://www.linkedin.com/in/yourprofile", 
+      name: "Facebook",
+      icon: FaFacebook,
+      link: "https://www.facebook.com/yourprofile",
     },
     {
       id: 4,
-      icon: FaXTwitter,
-      link: "https://twitter.com/yourprofile", 
-    },
-    {
-      id: 5,
-      icon: FaDribbble,
-      link: "https://dribbble.com/yourprofile",
-    },
-    {
-      id: 6,
-      icon: FaGitAlt,
-      link: "https://github.com/yourprofile", 
+      name: "Instagram",
+      icon: FaInstagram,
+      link: "https://www.instagram.com/yourprofile",
     },
   ],
   email: "gajanthansubrmaniyam@gmail.com",
   phone: "0781723124",
-  website: "https://www.google.com",
 };
-
-export const TOOLS = [
-  {
-    id: 1,
-    icon: VscVscode,
-    name: "VS Code",
-  },
-  {
-    id: 2,
-    icon: VscTerminalPowershell,
-    name: "Powershell",
-  },
-  {
-    id: 3,
-    icon: SiWebpack,
-    name: "Webpack",
-  },
-  {
-    id: 4,
-    icon: FaGitAlt,
-    name: "Git",
-  },
-  {
-    id: 5,
-    icon: VscCommentUnresolved,
-    name: "Git",
-  },
-];
-
-export const SOFT_SKILLS = [
-  {
-    id: "11", // New ID
-    icon: MdGroups3, // Or a more appropriate icon
-    skill: "Teamwork",
-    progress: 90, // Adjust as needed
-    type: "soft-skills",
-    description:
-      "Proven ability to collaborate effectively with cross-functional teams to achieve project goals.",
-  },
-  {
-    id: "12", // New ID
-    icon: MdGroups3, // Or a more appropriate icon
-    skill: "Communication",
-    progress: 85, // Adjust as needed
-    type: "soft-skills",
-    description:
-      "Excellent written and verbal communication skills, enabling clear and concise information sharing.",
-  },
-];

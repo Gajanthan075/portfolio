@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import LOGO from "../assets/images/logo.png";
 import { MENU_LINKS } from "../utils/data";
 import { Link } from "react-scroll";
@@ -13,16 +13,13 @@ const Navbar = () => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
-        setIsOpen(true); // Always show menu on large screens
+        setIsOpen(true);
       } else {
-        setIsOpen(false); // Hide menu by default on small screens
+        setIsOpen(false);
       }
     };
 
-    //set inial state based on screen size
     handleResize();
-
-    // Listen  to resize events
     window.addEventListener("resize", handleResize);
 
     return () => {
@@ -30,16 +27,17 @@ const Navbar = () => {
     };
   }, []);
 
-  console.log("MENU_LINKS:", MENU_LINKS); // Debugging
-
   return (
-    <nav className="container mx-auto sticky top-5 z-10 ">
+    <nav className="container mx-auto sticky top-5 z-10" aria-label="Main navigation">
       <div className="flex items-center justify-between rounded-full bg-white/25 border-[#fee6cc] backdrop-blur-[10px] m-5 p-3 md:p-4">
-        {/* Logo */}
-        <img className="h-7 ml-6 -mb-1" src={LOGO} alt="Logo" />
-        {/* humberger icon (visible only on small screens)*/}
-        {/* Mobile Menu Button */}
-        <button className="md:hidden" onClick={toggleMenu}>
+        <img className="h-7 ml-6 -mb-1" src={LOGO} alt="Portfolio logo" />
+
+        <button
+          className="md:hidden"
+          onClick={toggleMenu}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        >
           <svg
             className="w-6 h-6"
             fill="none"
@@ -59,16 +57,18 @@ const Navbar = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M4 6h16M4 12h163-7 6h7 6l12 12"
+                d="M4 6h16M4 12h16M4 18h16"
               />
             )}
           </svg>
         </button>
 
-        {/* Navigation Links */}
-        <ul className={` ${isOpen ? "flex" : "hidden"} menu-wrapper`}>
+        <ul
+          className={`${isOpen ? "flex" : "hidden"} menu-wrapper`}
+          role="menubar"
+        >
           {MENU_LINKS.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} role="none">
               <Link
                 activeClass="active"
                 to={item.to}
@@ -76,17 +76,29 @@ const Navbar = () => {
                 spy
                 offset={item.offset}
                 className="menu-item"
+                role="menuitem"
               >
                 {item.label}
               </Link>
             </li>
           ))}
+          {/* Mobile Hire Me button */}
+          <li role="none" className="md:hidden mt-2">
+            <a
+              href="#contact"
+              className="block text-center text-sm font-medium text-white rounded-full px-6 py-2.5 bg-[linear-gradient(to_right,#f4a44f,#ac573f)] hover:scale-105 transition-transform duration-300"
+            >
+              Hire Me
+            </a>
+          </li>
         </ul>
 
-        {/* Hire Me Button */}
-        <button className="hidden md:block h-12 text-[15px] font-medium text-white rounded-full px-9 transition-transform duration-300 ease-in-out hover:scale-105 bg-[linear-gradient(to_right,#f4a44f,#ac573f)] hover:cursor-pointer">
+        <a
+          href="#contact"
+          className="hidden md:block h-12 text-[15px] font-medium text-white rounded-full px-9 transition-transform duration-300 ease-in-out hover:scale-105 bg-[linear-gradient(to_right,#f4a44f,#ac573f)] hover:cursor-pointer leading-[48px] text-center"
+        >
           Hire Me
-        </button>
+        </a>
       </div>
     </nav>
   );
